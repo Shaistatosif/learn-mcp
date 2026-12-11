@@ -1,52 +1,58 @@
+import { createMcpHandler } from "@modelcontextprotocol/server";
 import { McpServer } from "@modelcontextprotocol/server";
-import { createMcpHandler } from "agents/mcp/server";
-import { z } from "zod";
+import { greetSchema, getTimeSchema } from "./tools";
 
-function createServer() {
-  const server = new McpServer({ name: "learn-mcp-step-01", version: "1.0.0" });
+/**
+ * Stockroom step 01: a minimal remote MCP server with two tools.
+ *
+ * createMcpHandler is created once at module level — it holds no request data.
+ * For every incoming request it calls createServer(), which builds a fresh
+ * McpServer and registers the tools. A fresh server per request means nothing
+ * leaks between users: exactly what a stateless Worker needs.
+ */
+const handler = createMcpHandler(async () => {
+    const server = new McpServer({
+      name: "stockroom-hello-world",
+      version: "1.0.0",
+    });
 
-  server.registerTool(
-    "greet",
-    {
-      description: "Greet a person by name. Use when the user asks to say hello to someone.",
-      inputSchema: { name: z.string().min(1) },
-    },
-    async ({ name }) => ({
-      content: [{ type: "text", text: `Hello, ${name}! Welcome to Stockroom.` }],
-    }),
-  );
-
-  server.registerTool(
-    "get_time",
-    {
-      description:
-        "Get the current date and time. Use when the user asks what time it is. Optional IANA timezone such as Asia/Karachi.",
-      inputSchema: { timezone: z.string().optional() },
-    },
-    async ({ timezone }) => {
-      try {
-        const text = new Date().toLocaleString("en-GB", {
-          timeZone: timezone ?? "UTC",
-          dateStyle: "full",
-          timeStyle: "long",
-        });
-        return { content: [{ type: "text", text }] };
-      } catch {
+    server.registerTool(
+      "greet",
+      {
+        title: "Greeting",
+        description: "Returns a friendly greeting. Use this tool when the user wants to be greeted by name.",
+        inputSchema: greetSchema,
+      },
+      async (input: { name: string }) => {
         return {
-          isError: true,
-          content: [{ type: "text", text: `Unknown timezone: ${timezone}` }],
+          content: [{ type: "text", text: `Hello, ${input.name}! Welcome to Stockroom.` }],
         };
-      }
-    },
-  );
+      },
+    );
 
-  return server;
-}
+    server.registerTool(
+      "get_time",
+      {
+        title: "Get Time",
+        description: "Returns the current time, optionally in a given IANA timezone (e.g. Asia/Karachi, America/New_York). Defaults to UTC.",
+        inputSchema: getTimeSchema,
+      },
+      async (input: { timezone?: string }) => {
+        const tz = input.timezone ?? "UTC";
+        try {
+          const now = new Date().toLocaleString("en-US", { timeZone: tz });
+          return {
+            content: [{ type: "text", text: `Current time in ${tz}: ${now}` }],
+          };
+        } catch {
+          return {
+            content: [{ type: "text", text: `Unknown timezone: ${tz}` }],
+          };
+        }
+      },
+    );
 
-const handler = createMcpHandler(createServer);
+    return server;
+});
 
-export default {
-  fetch(request, env, ctx) {
-    return handler(request, env, ctx);
-  },
-} satisfies ExportedHandler;
+export default handler;

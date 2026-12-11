@@ -1,5 +1,6 @@
 {
   "name": "learn-mcp-step-01",
-  "main": "src/index.ts",
-  "compatibility_date": "2026-12-09"
+  "compatibility_date": "2026-12-09",
+  "workers_dev": true,
+  "main": "src/index.ts"
 }

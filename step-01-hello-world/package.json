@@ -1,22 +1,25 @@
 {
-  "name": "step-01-hello-world",
-  "version": "1.0.0",
-  "description": "Build and deploy the smallest useful remote MCP server: two small tools, written in TypeScript, running on Cloudflare Workers, and connected to Claude and ChatGPT.",
-  "main": "index.js",
+  "name": "learn-mcp-step-01",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
     "dev": "wrangler dev",
-    "deploy": "wrangler deploy"
+    "deploy": "wrangler deploy",
+    "typecheck": "wrangler types && tsc",
+    "test": "vitest run",
+    "test:watch": "vitest"
   },
-  "keywords": [],
-  "author": "",
-  "license": "ISC",
   "dependencies": {
-    "@modelcontextprotocol/server": "^2.4.0",
-    "agents": "^0.35.1",
-    "zod": "^4.6.7"
+    "@modelcontextprotocol/server": "^2.5.0",
+    "agents": "^0.0.100"
   },
   "devDependencies": {
-    "wrangler": "^4.172.1"
+    "@cloudflare/vitest-plugin": "^1.11.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^7.0.0",
+    "vitest": "^5.1.2",
+    "wrangler": "^4.173.1",
+    "zod": "^4.6.7"
   }
 }

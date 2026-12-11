@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "resolveJsonModule": true,
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "outDir": "./dist",
+    "rootDir": "./src",
+    "types": ["node"],
+    "allowJs": false,
+    "noErrorTruncation": true,
+    "isolatedModules": true
+  },
+  "include": ["src/**/*", "wrangler.jsonc"],
+  "exclude": ["node_modules", "dist", "vitest.config.ts"]
+}
