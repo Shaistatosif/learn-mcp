@@ -46,12 +46,15 @@ Practice: 1 B, 2 C, 3 D, 4 A, 5 B, 6 C, 7 A, 8 D, 9 C, 10 A, 11 B, 12 D, 13 C, 1
 
 ## What to do manually after deployment
 
+The OAuth tables are defined in `schema.sql`. The one-time `oauth-schema-migration.sql` replaces only OAuth/JWKS tables. It has already been applied to production and must not be run again.
+
 1. **Set up D1 database**: Run `wrangler d1 create learn-mcp-step-04-auth` and get the database ID. Update `wrangler.jsonc` with the actual ID (not `placeholder`). ✅ D1 database `learn-mcp-step-04-auth` already configured in `wrangler.jsonc` with ID `db6b6484-853a-476f-ae9e-a53c25421b49`.
 2. **Generate Better Auth secret**: Run `wrangler secret put BETTER_AUTH_SECRET` and generate a secure random string. ✅ Secret `BETTER_AUTH_SECRET` set successfully via Wrangler.
-3. **Set KV namespace**: Run `wrangler kv:namespace create "NOTES"` and bind the ID in `wrangler.jsonc` (replaces the `placeholder`). ✅ KV namespace `NOTES` bound in `wrangler.jsonc`.
-4. **Deploy**: `npm run deploy` — publishes public URL like `https://learn-mcp-step-04.shaista-mcp.workers.dev`
-5. **Test OAuth flow**: Open the MCP URL in Claude Desktop or ChatGPT, sign in with Better Auth, and test the tools.
-6. **Admin check**: Sign in as admin (you can create an admin user in D1 directly or via the organization plugin) and call `list_company_members` — members should get a 403.
+3. **Set Resend API key**: Create an API key in Resend, then run `wrangler secret put RESEND_API_KEY`. For a verified sender, set `RESEND_FROM_EMAIL` to `Stockroom <your-verified-sender>`; the default test sender is `Stockroom <onboarding@resend.dev>`.
+4. **Set KV namespace**: Run `wrangler kv:namespace create "NOTES"` and bind the ID in `wrangler.jsonc` (replaces the `placeholder`). ✅ KV namespace `NOTES` bound in `wrangler.jsonc`.
+5. **Deploy**: `npm run deploy` — publishes public URL like `https://learn-mcp-step-04.shaista-mcp.workers.dev`
+6. **Test OAuth flow**: Open the MCP URL in Claude Desktop or ChatGPT, sign in with Better Auth, and test the tools.
+7. **Admin check**: Sign in as admin (you can create an admin user in D1 directly or via the organization plugin) and call `list_company_members` — members should get a 403.
 
 ## Submission checklist items (from bootcamp form)
 
