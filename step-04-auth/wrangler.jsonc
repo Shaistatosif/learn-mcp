@@ -1,0 +1,30 @@
+{
+	"name": "learn-mcp-step-04",
+	"compatibility_date": "2026-12-12",
+	"workers_dev": true,
+	"main": "src/index.ts",
+	"build": {
+		"command": ""
+	},
+	"no_bundle": false,
+	"rules": [
+		{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }
+	],
+	"kv_namespaces": [
+		{
+			"binding": "NOTES",
+			"id": "7f969dc6d2e94f3a86f72148bf550a41"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "learn-mcp-step-04-auth",
+			"database_id": "db6b6484-853a-476f-ae9e-a53c25421b49",
+			"remote": true
+		}
+	],
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-04.shaista-mcp.workers.dev"
+	}
+}
