@@ -1,0 +1,31 @@
+{
+	"name": "learn-mcp-step-06",
+	"compatibility_date": "2026-12-17",
+	"compatibility_flags": ["nodejs_compat"],
+	"workers_dev": true,
+	"main": "src/index.ts",
+	"build": {
+		"command": ""
+	},
+	"no_bundle": false,
+	"rules": [
+		{ "type": "ESModule", "globs": ["**/*.js", "**/*.mjs"] }
+	],
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "fdd575c5-9963-42d2-a58f-89c87212abe1",
+			"remote": true
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "6466999a28aa4cf29c4173288376c3f7"
+		}
+	],
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-06.shaista-mcp.workers.dev"
+	}
+}
