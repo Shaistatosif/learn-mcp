@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "learn-mcp-step-07",
+  "main": "src/index.ts",
+  "account_id": "cb6ef5e45a286fa2daf20999b75b150d",
+  "compatibility_date": "2026-12-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "learn-mcp-step-07-auth",
+      "database_id": "fdd575c5-9963-42d2-a58f-89c87212abe1"
+    }
+  ],
+  "hyperdrive": [
+    {
+      "binding": "HYPERDRIVE",
+      "id": "fd8b6969fc2e43bfbdd87b3ba201d5a6"
+    }
+  ],
+  "vars": {
+    "BETTER_AUTH_URL": "https://learn-mcp-step-07.shaista-mcp.workers.dev"
+  }
+}

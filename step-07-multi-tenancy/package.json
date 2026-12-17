@@ -1,0 +1,38 @@
+{
+  "name": "learn-mcp-step-07",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate:neon": "node apply-schema.js",
+    "test": "vitest run",
+    "build": "tsc",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@better-auth/cimd": "^1.7.30",
+    "@better-auth/kysely-adapter": "^1.7.30",
+    "@better-auth/mcp": "^1.7.30",
+    "@modelcontextprotocol/server": "2.3.0",
+    "better-auth": "^1.7.30",
+    "better-call": "^1.4.6",
+    "kysely": "^0.29.9",
+    "kysely-d1": "^0.4.0",
+    "postgres": "^3.4.11",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.0.0",
+    "@neondatabase/serverless": "^1.2.2",
+    "@types/node": "^26.6.12",
+    "cloudflare": "^4.0.0",
+    "dotenv": "^16.6.1",
+    "tsx": "^4.0.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4",
+    "vitest": "^5.0.0",
+    "wrangler": "^4.173.1"
+  }
+}
